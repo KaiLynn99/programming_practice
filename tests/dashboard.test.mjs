@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { buildModel, filterProblems, todaySeoul } from '../docs/model.js';
+import { problemHref } from '../docs/problem-links.js';
 import { smallFixture, serialize, problem, review } from './fixtures/synthetic.mjs';
 
 // DOM/Canvas test double, not a browser-rendering test. Runs the actual UI module.
@@ -23,8 +24,8 @@ async function harness(initial=smallFixture()) {
     postMessage(d){queueMicrotask(()=>{if(this.dead)return;try{if(d.type==='init'){this.model=buildModel(d.problems,d.reviews);this.onmessage({data:{type:'init',overview:this.model.overview,summaries:this.model.summaries}});}else{const h=this.model.histories.get(d.id);this.onmessage({data:{...d,total:h.length,history:h.slice(d.page*50,d.page*50+50),chart:h.slice(-200)}});}}catch(e){this.onmessage({data:{type:'error',message:e.message}});}});}
     terminate(){this.dead=true;}
   }
-  const sandbox={document:{getElementById:get,createElement:tag=>new Element(tag)},Option:function(label,value){const e=new Element('option');e.textContent=label;e.value=value;return e;},Worker,URL,Intl,Date,Math,Number,Map,Set,Error,window:{devicePixelRatio:1},ResizeObserver:class{observe(){}},setTimeout:fn=>{fn();return 1;},clearTimeout(){},filterProblems,todaySeoul,fetch:async url=>({ok:!fetchError,status:fetchError?404:200,text:async()=>url.includes('problems.csv')?data[0]:data[1]})};
-  const code=readFileSync('docs/dashboard.js','utf8').replace(/^import .*\n/,'').replaceAll('import.meta.url',"'http://localhost/dashboard.js'");
+  const sandbox={document:{getElementById:get,createElement:tag=>new Element(tag)},Option:function(label,value){const e=new Element('option');e.textContent=label;e.value=value;return e;},Worker,URL,Intl,Date,Math,Number,Map,Set,Error,window:{devicePixelRatio:1},ResizeObserver:class{observe(){}},setTimeout:fn=>{fn();return 1;},clearTimeout(){},filterProblems,todaySeoul,problemHref,fetch:async url=>({ok:!fetchError,status:fetchError?404:200,text:async()=>url.includes('problems.csv')?data[0]:data[1]})};
+  const code=readFileSync('docs/dashboard.js','utf8').replace(/^import .*\r?\n/gm,'').replaceAll('import.meta.url',"'http://localhost/dashboard.js'");
   vm.runInNewContext(code,sandbox);
   const settle=()=>new Promise(resolve=>setImmediate(resolve));await settle();
   return {get,calls,settle,setData:d=>{data=d;},fail:()=>{fetchError=true;},flatten};
@@ -54,4 +55,22 @@ test('problem and history pagination stay bounded',async()=>{
   const p=Array.from({length:30},(_,i)=>problem({problem_id:`T-${i}`}));const r=Array.from({length:205},(_,i)=>review({record_id:`R-${i}`,problem_id:'T-0',round:String(i)}));
   const h=await harness(serialize(p,r));assert.equal(h.get('problem-list').children.length,25);h.get('next').onclick();assert.equal(h.get('problem-list').children.length,5);h.get('prev').onclick();h.get('problem-list').children[0].onclick();await h.settle();
   assert.equal(h.get('history').children[0].children[1].children.length,50);assert.match(h.get('history-page').textContent,/1 \/ 5/);h.get('history-next').onclick();await h.settle();assert.match(h.get('history-page').textContent,/2 \/ 5/);
+});
+
+test('real registration renders assisted phases, missing goals and answer-free link',async()=>{
+  const h=await harness([readFileSync('data/problems.csv','utf8'),readFileSync('data/review_log.csv','utf8')]);
+  assert.match(flatten(h.get('metrics')),/1080秒/);
+  h.get('search').value='PY-LOOP-001';h.get('search').oninput();
+  h.get('problem-list').children[0].onclick();await h.settle();
+  assert.equal(h.get('problem-link').attributes.href,'./problems/PY-LOOP-001.html');
+  assert.equal(h.get('problem-link').hidden,false);
+  assert.match(flatten(h.get('history')),/再試行 1（解説・ヒントあり）/);
+  assert.match(flatten(h.get('detail-metrics')),/独立再試行\s+0回\s+自力正解 0回/);
+  assert.match(h.get('quality').textContent,/目標時間は未設定/);
+  assert.equal(h.calls.filter(c=>c[0]==='arc').length,1);
+  assert.ok(h.calls.some(c=>c[0]==='strokeRect'));
+  assert.ok(h.calls.every(c=>c.slice(1).flat().every(v=>typeof v!=='number'||Number.isFinite(v))));
+  h.get('search').value='';h.get('concept').value='繰り返し';h.get('concept').onchange();
+  assert.match(flatten(h.get('problem-list')),/PY-LOOP-001/);
+  h.get('due').checked=true;h.get('due').onchange();assert.match(h.get('results-count').textContent,/0問/);
 });

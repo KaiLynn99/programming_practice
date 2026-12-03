@@ -1,6 +1,6 @@
 # データ入力・管理
 
-実際の記録は未登録です。UTF-8（BOM可）、カンマ区切り。カンマ・引用符・改行を含む値は二重引用符で囲み、内部の引用符は二重にします。
+実記録は本人の指定内容だけを追記します。UTF-8（BOM可）、カンマ区切り。カンマ・引用符・改行を含む値は二重引用符で囲み、内部の引用符は二重にします。
 本人の指定と出典・公開条件の確認後に追記します。自動検証は形式を調べるもので、掲載許可を保証しません。
 
 ## problems.csv
@@ -14,8 +14,8 @@
 | source_type | original / official_public / restricted_concept |
 | official_url | ヒントのない公開可能な公式HTTPS URL。なければ空欄 |
 | concepts | 一般概念。複数は縦棒区切り。空要素・重複不可 |
-| difficulty | beginner / intermediate / advanced。本人と合意 |
-| target_seconds | 現在の目標。正の整数秒 |
+| difficulty | beginner / intermediate / advanced。未合意は空欄 |
+| target_seconds | 現在の目標。正の整数秒、未指定は空欄 |
 | registration_basis | user_wrong / user_weak（本人が指定した誤答／弱点） |
 | publication_status | originalはoriginal、official_publicはallowed、restricted_conceptはmetadata_only |
 | rights_checked_on | 公開条件を実際に確認した日 YYYY-MM-DD |
@@ -33,9 +33,9 @@ restricted_conceptは一般概念のみ。原文・解答・制限された識�
 | record_id | 一意の記録ID。問題IDと同じ文字ルール |
 | supersedes_id | 通常は空欄。入力訂正は置き換える最新の記録ID |
 | problem_id | 台帳に存在するID |
-| round | 初回0、復習1、2…連番。やり直しも別試行 |
+| round | 初回0、再試行1、2…連番。解説後の再作成も含むが独立復習とは限らない |
 | solved_on | 実際の実施日 YYYY-MM-DD。問題ごとに回数順で日付を戻さない |
-| target_seconds | その回の目標。正の整数秒。過去値を変更しない |
+| target_seconds | その回の目標。正の整数秒、未指定は空欄。過去値を変更しない |
 | elapsed_seconds | 実測した正の整数秒。未計測は空欄。0は使わない |
 | correct | true / false / unknown |
 | hint_used | true / false / unknown。解説を見た再実装もtrue |
@@ -62,3 +62,8 @@ npm run check:append -- BASE_SHA
 最後はGitチェックアウトで変更前SHAを指定します。PRのCIもbaseと比較し、旧行の削除・上書き・並べ替えを拒否します。
 管理者は保護ブランチで「Validate learning dashboard / check」を必須にできます。
 秘密を誤って公開した場合は通常の訂正をせず、公開停止・履歴削除の判断を本人に求めます。
+
+## 支援を受けた試行
+
+解説後の再作成は correct=true / hint_used=true。初回のヒント有無が不明ならunknown。独立再試行はround>0かつhint_used=false、独立再試行成功はさらにcorrect=trueのときだけです。時間の合計は各段階の秒数を加算し、合計行を追加しません。
+CSVの列順・列名と既存IDは維持しています。空の目標を0秒として描画・判定しません。rights_checked_onは確認作業の日であり、転載許可が得られた日とは限りません。

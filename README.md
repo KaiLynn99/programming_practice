@@ -5,7 +5,7 @@
 Pythonの基礎からアルゴリズム・データ処理へ学習を広げ、自分の言葉で説明できる力を育てます。
 速度だけでなく、誤答の原因とヒントなしで解き直せるかを重視します。
 
-現在、実際の問題・学習記録は未登録です。公開CSVはヘッダーのみです。
+本人が指定した学習履歴をCSVに記録しています。公開確認中の問題本文・コードは掲載しません。
 ダッシュボードはAI支援で構築した学習管理基盤です。本人の実装実績や資格取得実績を意味しません。
 
 ## 案内
@@ -13,16 +13,19 @@ Pythonの基礎からアルゴリズム・データ処理へ学習を広げ、�
 - [データ入力・管理](data/README.md)
 - [設計要件](REQUIREMENTS.md)・[AI作業ルール](AGENTS.md)
 - [ダッシュボードのソース](docs/index.html)・[Pages設定](docs/DEPLOYMENT.md)・[検証報告](docs/VERIFICATION.md)
-- [paiza](01_paiza/README.md)・[COS Pro](02_cos_pro/README.md)・[その他](03_other/README.md)
+- [Python](01_python/README.md)・[アルゴリズム](02_algorithm/README.md)・[データ構造](03_data_structure/README.md)
+- [その他の言語](04_other_languages/README.md)・[学習の振り返り](05_learning_log/README.md)
 
 公開URLはPages配信成功後に確認します。レビュー前にはPRを自動マージしません。
 
 ## 構成
 
 ```text
-01_paiza/         # 必要時に概念別 problems.md / solutions.md / sources.md
-02_cos_pro/       # 同上
-03_other/         # 自作課題・他言語・アルゴリズム・データ処理など
+01_python/       # 概念ごとに problems.md / solutions.md / sources.md
+02_algorithm/
+03_data_structure/
+04_other_languages/
+05_learning_log/ # 文章のみ。数値履歴はCSVに集約
 data/
   problems.csv   # ID・概念・出典・目標と版履歴
   review_log.csv # 全試行の唯一の記録元
@@ -55,3 +58,9 @@ tests/fixtures/  # 合成データ専用。実際の記録には混ぜない
 - 個人情報、認証情報、個人的な会話原文は保存しません。別ファイル化は閲覧権限の制限ではなく、禁止情報はどの公開ファイルにも保存しません。
 
 言語や資格が変わってもCSV形式は共通です。概念文書が長くなった時だけ分割し、IDは変更・再利用しません。
+
+## 問題文書への移動
+
+概念別problems.mdの見出しを `## 問題ID` とし、docs/problem-links.jsにIDと文書パスだけを登録します。ビルド時に該当節のみを安全なテキストとしてHTML化し、画面から直接開けます。解説・出典文書は配信しません。公開保留の問題は本文なしの案内になります。
+
+試行のroundは通算順序です。支援付きの再作成を独立再試行の成功として数えません。未指定の目標時間・難易度は空欄とし、推測しません。

@@ -1,18 +1,21 @@
-# Repository working rules
+# リポジトリ作業規則
 
-Scope: KaiLynn99/programming_practice only. Read README.md, REQUIREMENTS.md and data/README.md first.
+対象はKaiLynn99/programming_practiceのみ。README.md、REQUIREMENTS.md、data/README.mdを先に読みます。
 
-- Follow the latest explicit user requirements. Register only wrong answers or weak concepts explicitly designated by the user. A wrong response, an old example or an assistant suggestion is not registration authorization.
-- Never generate or advance to the next problem until requested. Never set reminders or choose review dates automatically.
-- Do not import historical chat problems, scores, images or notes without a separate explicit request. Never invent dates, timing, results or achievements.
-- Write public portfolio documents in Japanese. Briefly explain causes, variable/state transitions and reasoning. Distinguish independent success from success after explanation.
-- Keep problems.md separate from solutions.md. No answers, hints, mistake analysis or answer-bearing source links in problem files. Put revealing public links in solutions.md or sources.md, never in the dashboard.
-- Verify publication rights. Public availability does not imply redistribution permission. Never track restricted original text, identifying metadata or prohibited answers. Independently authored problems must state they are not reproductions.
-- The two CSV files are the only structured learning data source. Never duplicate dates, timing, results, rounds or schedules in Markdown.
-- Preserve existing CSV rows and order. Append corrections with a new problem version or a new record_id and supersedes_id for the same problem/round. Never silently delete, overwrite, reorder or renumber.
-- Time is positive integer seconds; unmeasured is blank. Unknown correctness/hint use is unknown. Initial attempt is round 0.
-- Synthetic data stays in tests/. No examples in production CSV, per-problem graph images or committed build output.
-- Never publish raw conversations or private career/financial details. Store only agreed technical and learning-management requirements.
-- Run npm test and npm run build. In a Git checkout run npm run check:append -- BASE_SHA. Check relevant UI behavior, empty/error states, metrics and links.
-- Update existing PR #1. Never merge before user review or deploy a PR branch. Do not modify other repositories.
-- Report sources read, inaccessible material, verification results and limitations honestly.
+- 最新の本人指定を優先します。明示指定された誤答・弱点だけを登録し、過去の例やAIの提案だけで登録しません。
+- 要求前に次の問題を出題せず、復習日や通知を自動設定しません。
+- 指定されていない過去問題・成績・会話・画像は取り込みません。日付・実測値・コード・実績を推測しません。
+- 公開文書は日本語で簡潔に記述します。独立成功と解説後の再作成を区別します。
+- 試験別ではなく言語・概念別フォルダーに蓄積します。試験・教材提供者はCSVで管理します。
+- problems.mdとsolutions.mdを分離します。問題文書に解答・ヒント・誤答分析・解答につながるリンクを含めません。
+- 公開されていることと転載許可は別です。公開範囲不明の場合、原文・固有情報・コードは保留し、一般的な学習事実のみ記録します。近似コピーも作成しません。
+- CSV2ファイルを学習データの正本とします。日付・時間・正誤・回数・予定をMarkdownへ重複保存しません。
+- 列名・列順と既存IDを維持し、旧行を削除・上書き・並べ替えません。訂正は版またはsupersedes_id付きの新行で行います。
+- 時間は正の整数秒。未計測・未指定の目標や難易度は空欄。正誤・ヒントの不明値はunknownです。
+- 初回はround=0。再試行には解説後の再作成も含みます。独立再試行はround>0かつhint_used=false、成功はさらにcorrect=trueの場合のみです。
+- docs/problem-links.jsはIDと問題文書パスの対応だけを管理します。ビルドは該当IDの問題節だけを配信し、解説・出典を混ぜません。
+- 合成データはtests内だけに置きます。問題ごとのグラフ画像や生成済み配信物はコミットしません。
+- 個人情報・認証情報・会話原文は公開しません。
+- npm testとnpm run buildを実行します。Git環境ではnpm run check:append -- BASE_SHAも実行し、画面・空欄・エラー・リンク・指標を検証します。
+- 既存PR #1を更新します。別途承認なしにmainへマージせず、PRブランチを配信しません。
+- 参照範囲、取得できなかった情報、検証結果と限界を正確に報告します。

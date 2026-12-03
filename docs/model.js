@@ -43,9 +43,9 @@ export function buildModel(problemText, reviewText) {
     assert(integer(p.version, 1) && +p.version === (previous ? +previous.version + 1 : 1), `${tag}: versionは1から順に追記`);
     for (const f of ['learning_source', 'platform', 'concepts', 'rights_note']) assert(p[f].trim(), `${tag}: ${f}が空欄`);
     assert(p.concepts.split('|').every(v => v.trim() && v === v.trim()) && new Set(p.concepts.split('|')).size === p.concepts.split('|').length, `${tag}: 概念の空欄・重複`);
-    assert(['beginner', 'intermediate', 'advanced'].includes(p.difficulty), `${tag}: 難易度不正`);
+    assert(['', 'beginner', 'intermediate', 'advanced'].includes(p.difficulty), `${tag}: 難易度不正`);
     assert(['user_wrong', 'user_weak'].includes(p.registration_basis), `${tag}: 明示指定が必要`);
-    assert(integer(p.target_seconds, 1), `${tag}: 目標時間は正の整数秒`);
+    assert(p.target_seconds === '' || integer(p.target_seconds, 1), `${tag}: 目標時間は正の整数秒`);
     assert(validDate(p.rights_checked_on), `${tag}: 公開条件の確認日不正`);
     assert(!p.official_url || urlOK(p.official_url), `${tag}: 公式URLはhttpsのみ`);
     const statuses = { original: 'original', official_public: 'allowed', restricted_concept: 'metadata_only' };
@@ -58,7 +58,7 @@ export function buildModel(problemText, reviewText) {
     assert(id(r.record_id) && !eventMap.has(r.record_id), `${tag}: ID不正・重複`);
     assert(problems.has(r.problem_id), `${tag}: 未登録の問題ID`);
     assert(integer(r.round, 0), `${tag}: 回数は0以上の整数`);
-    assert(integer(r.target_seconds, 1), `${tag}: 目標時間不正`);
+    assert(r.target_seconds === '' || integer(r.target_seconds, 1), `${tag}: 目標時間不正`);
     assert(r.elapsed_seconds === '' || integer(r.elapsed_seconds, 1), `${tag}: 実測時間は正の整数秒または空欄`);
     assert(validDate(r.solved_on), `${tag}: 実施日不正`);
     assert(!r.next_review_on || (validDate(r.next_review_on) && r.next_review_on >= r.solved_on), `${tag}: 次回復習日不正`);
@@ -102,7 +102,9 @@ export function summarize(p, h) {
   return { ...p, attempts: h.length, reviews: Math.max(0, h.length - 1), first, latest,
     rawReduction: reduction(first, latest), independentReduction: reduction(independent[0], independent.at(-1)),
     independentCount: independent.length,
-    targetMet: !!latest && latest.correct === 'true' && latest.hint_used === 'false' && !!latest.elapsed_seconds && +latest.elapsed_seconds <= +latest.target_seconds,
+    independentReviews: h.filter(r => +r.round > 0 && r.hint_used === 'false').length,
+    independentReviewSuccesses: h.filter(r => +r.round > 0 && r.hint_used === 'false' && r.correct === 'true').length,
+    targetMet: !!latest && !!latest.target_seconds && latest.correct === 'true' && latest.hint_used === 'false' && !!latest.elapsed_seconds && +latest.elapsed_seconds <= +latest.target_seconds,
     next: latest?.next_review_on ?? '' };
 }
 export function filterProblems(summaries, { query = '', concept = '', due = false, today = '' } = {}) {
