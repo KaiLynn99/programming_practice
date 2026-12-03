@@ -30,8 +30,23 @@ test('problem links and output exclude solutions, raw HTML, and unsafe destinati
   assert.equal(problemHref('PY-LOOP-001'),'./problems/PY-LOOP-001.html');
   assert.equal(problemHref('toString'),null); assert.equal(problemHref('../solutions'),null);
   for(const p of ['01_python/07_loop/solutions.md','../problems.md','https://example.com/problems.md']) assert.throws(()=>problemSection('PY-LOOP-001',p));
-  const pages=collectProblemPages(model()); assert.equal(pages.length,1);
+  const pages=collectProblemPages(model()); assert.equal(pages.length,2);
   assert.match(pages[0].html,/問題本文は掲載していません/);
   assert.doesNotMatch(pages[0].html,/solutions\.md|sources\.md|540|1080|式の一般化/);
   assert.match(problemPage('TEST','<script>alert(1)</script>'),/&lt;script&gt;/);
+});
+
+test('designated independent success keeps its actual time and unknowns',()=>{
+  const m=model(), [p]=filterProblems(m.summaries,{query:'奇数・偶数の分類と合計'});
+  assert.equal(p.problem_id,'PY-LIST-001');
+  assert.equal(p.registration_basis,'user_weak');
+  assert.equal(p.attempts,1);
+  assert.equal(p.independentCount,1);
+  assert.equal(p.latest.solved_on,'2026-12-03');
+  assert.equal(p.latest.elapsed_seconds,'840');
+  assert.equal(p.latest.target_seconds,'300');
+  assert.equal(p.targetMet,false);
+  assert.equal(p.difficulty,'');
+  assert.equal(p.latest.next_review_on,'');
+  assert.equal(filterProblems(m.summaries,{query:'非公式模擬試験'}).length,2);
 });

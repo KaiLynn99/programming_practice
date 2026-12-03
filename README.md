@@ -16,7 +16,7 @@ Pythonの基礎からアルゴリズム・データ処理へ学習を広げ、�
 - [Python](01_python/README.md)・[アルゴリズム](02_algorithm/README.md)・[データ構造](03_data_structure/README.md)
 - [その他の言語](04_other_languages/README.md)・[学習の振り返り](05_learning_log/README.md)
 
-公開URLはPages配信成功後に確認します。レビュー前にはPRを自動マージしません。
+[公開ダッシュボード](https://kailynn99.github.io/programming_practice/) ／ [端末内の個人復習](docs/PERSONAL_REVIEW.md)。レビュー前にはPRを自動マージしません。
 
 ## 構成
 
@@ -61,6 +61,6 @@ tests/fixtures/  # 合成データ専用。実際の記録には混ぜない
 
 ## 問題文書への移動
 
-概念別problems.mdの見出しを `## 問題ID` とし、docs/problem-links.jsにIDと文書パスだけを登録します。ビルド時に該当節のみを安全なテキストとしてHTML化し、画面から直接開けます。解説・出典文書は配信しません。公開保留の問題は本文なしの案内になります。
+概念別problems.mdの見出しを `## 問題ID` とし、docs/problem-links.jsにID・本人指定の日本語題名・文書パスを登録します。ビルド時に該当節のみを安全なテキストとしてHTML化し、画面から直接開けます。解説・出典文書は配信しません。公開保留の問題は本文なしの案内になります。
 
 試行のroundは通算順序です。支援付きの再作成を独立再試行の成功として数えません。未指定の目標時間・難易度は空欄とし、推測しません。
