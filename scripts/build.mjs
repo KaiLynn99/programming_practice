@@ -1,0 +1,10 @@
+import { mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { resolve } from 'node:path';
+import './validate.mjs';
+const output = resolve('_site');
+if(output !== resolve(process.cwd(),'_site')) throw Error('Unsafe output path');
+rmSync(output,{recursive:true,force:true});
+mkdirSync(`${output}/data`,{recursive:true});
+for(const name of ['index.html','style.css','dashboard.js','model.js','worker.js']) copyFileSync(`docs/${name}`,`${output}/${name}`);
+for(const name of ['problems.csv','review_log.csv']) copyFileSync(`data/${name}`,`${output}/data/${name}`);
+console.log('Built _site: dashboard and two CSV files only. No solutions, sources, or fixtures.');

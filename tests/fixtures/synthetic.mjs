@@ -1,0 +1,7 @@
+// Synthetic data only. Never copy these rows to data/ or the Pages artifact.
+import { PROBLEM_FIELDS, REVIEW_FIELDS } from '../../docs/model.js';
+export const csv = (fields, rows) => fields.join(',')+'\n'+rows.map(r=>fields.map(f=>`"${String(r[f]??'').replaceAll('"','""')}"`).join(',')).join('\n')+(rows.length?'\n':'');
+export const problem = (overrides={}) => ({problem_id:'TEST-001',version:'1',learning_source:'合成テスト',platform:'テスト専用',source_type:'original',official_url:'',concepts:'文字列',difficulty:'beginner',target_seconds:'120',registration_basis:'user_weak',publication_status:'original',rights_checked_on:'2026-12-01',rights_note:'独立したテスト用データ。公式問題の転載ではありません。',...overrides});
+export const review = (overrides={}) => ({record_id:'TEST-R0',supersedes_id:'',problem_id:'TEST-001',round:'0',solved_on:'2026-12-01',target_seconds:'120',elapsed_seconds:'200',correct:'false',hint_used:'false',next_review_on:'2026-12-03',...overrides});
+export const serialize = (p=[],r=[]) => [csv(PROBLEM_FIELDS,p),csv(REVIEW_FIELDS,r)];
+export function smallFixture() {return serialize([problem(),problem({problem_id:'TEST-002',concepts:'関数',target_seconds:'60'})],[review(),review({record_id:'TEST-R1',round:'1',solved_on:'2026-12-02',elapsed_seconds:'100',correct:'true',hint_used:'true'}),review({record_id:'TEST-R2',round:'2',solved_on:'2026-12-03',elapsed_seconds:'90',correct:'true',next_review_on:'2026-12-06'}),review({record_id:'TEST-R3',round:'3',solved_on:'2026-12-04',elapsed_seconds:'60',correct:'true',next_review_on:'2026-12-08'})]);}
