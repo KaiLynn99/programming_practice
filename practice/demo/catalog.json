@@ -1,0 +1,10 @@
+[
+  {
+    "id": "DEMO-SIGNAL-001",
+    "files": [
+      "source.json",
+      "problem.md",
+      "cases.json"
+    ]
+  }
+]
