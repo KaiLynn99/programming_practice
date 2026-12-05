@@ -1,2 +1,4 @@
 problem_id,version,learning_source,platform,source_type,official_url,concepts,difficulty,target_seconds,registration_basis,publication_status,rights_checked_on,rights_note
 PY-LOOP-001,1,COS Pro Python 3級 対策学習,명문코딩컴퓨터（第三者教材）,restricted_concept,https://www.ybmit.com/,繰り返し|文字列|式の一般化|出力形式,,,user_wrong,metadata_only,2026-12-03,転載の許可範囲は未確定。一般概念と本人指定の学習履歴のみ公開し、問題原文・固有番号・コードは掲載しない。
+PY-LOOP-001,2,COS Pro Python 3級対策 非公式模擬試験,명문코딩컴퓨터（第三者教材）,restricted_concept,,繰り返し|文字列|式の一般化|出力形式,,,user_wrong,metadata_only,2026-12-03,出典にCC BY-NC 4.0の表示あり。公開は本人指定の題名・一般概念・履歴のみ。
+PY-LIST-001,1,COS Pro Python 3級対策 非公式模擬試験,명문코딩컴퓨터（第三者教材）,restricted_concept,,リスト|append|アンパック,,300,user_weak,metadata_only,2026-12-03,出典にCC BY-NC 4.0の表示あり。公開は本人指定の題名・一般概念・履歴のみ。

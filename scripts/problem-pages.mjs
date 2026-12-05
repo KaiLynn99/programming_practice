@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
-import { problemDocuments } from '../docs/problem-links.js';
+import { problemDocuments, titles } from '../docs/problem-links.js';
 
 export function problemSection(id, path, root = process.cwd()) {
   if (!/^[A-Z0-9][A-Z0-9_-]{0,79}$/.test(id) ||
@@ -22,7 +22,7 @@ export function problemSection(id, path, root = process.cwd()) {
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 export function problemPage(id, text) {
   // No Markdown HTML execution or external links. Only the selected problem section.
-  return `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(id)} | 問題文書</title><link rel="stylesheet" href="../style.css"><main><section class="panel"><h1>${escape(id)}</h1><p>問題文書（解答なし）</p><div style="white-space:pre-wrap;overflow-wrap:anywhere">${escape(text)}</div><p><a href="../index.html">ダッシュボードに戻る</a></p></section></main></html>`;
+  return `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(titles[id] ?? id)} | 問題文書</title><link rel="stylesheet" href="../style.css"><main><section class="panel"><h1>${escape(titles[id] ?? id)}</h1><small>${escape(id)}</small><p>問題文書（解答なし）</p><div style="white-space:pre-wrap;overflow-wrap:anywhere">${escape(text)}</div><p><a href="../index.html">ダッシュボードに戻る</a></p></section></main></html>`;
 }
 
 export function collectProblemPages(model) {

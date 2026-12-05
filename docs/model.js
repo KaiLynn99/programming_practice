@@ -1,3 +1,4 @@
+import { titles } from './problem-links.js';
 export const PROBLEM_FIELDS = 'problem_id,version,learning_source,platform,source_type,official_url,concepts,difficulty,target_seconds,registration_basis,publication_status,rights_checked_on,rights_note'.split(',');
 export const REVIEW_FIELDS = 'record_id,supersedes_id,problem_id,round,solved_on,target_seconds,elapsed_seconds,correct,hint_used,next_review_on'.split(',');
 
@@ -101,7 +102,7 @@ export function summarize(p, h) {
   const first = h[0], latest = h.at(-1);
   const independent = h.filter(r => r.correct === 'true' && r.hint_used === 'false' && r.elapsed_seconds);
   const reduction = (a,b) => a && b && a !== b && a.elapsed_seconds && b.elapsed_seconds ? (1 - +b.elapsed_seconds / +a.elapsed_seconds) * 100 : null;
-  return { ...p, attempts: h.length, reviews: Math.max(0, h.length - 1), first, latest,
+  return { ...p, title: titles[p.problem_id] ?? p.problem_id, attempts: h.length, reviews: Math.max(0, h.length - 1), first, latest,
     rawReduction: reduction(first, latest), independentReduction: reduction(independent[0], independent.at(-1)),
     independentCount: independent.length,
     independentReviews: h.filter(r => +r.round > 0 && r.hint_used === 'false').length,
@@ -111,6 +112,6 @@ export function summarize(p, h) {
 }
 export function filterProblems(summaries, { query = '', concept = '', due = false, today = '' } = {}) {
   const q = query.trim().toLocaleLowerCase();
-  return summaries.filter(p => (!q || `${p.problem_id} ${p.concepts}`.toLocaleLowerCase().includes(q)) && (!concept || p.concepts.split('|').includes(concept)) && (!due || (p.next && p.next <= today)));
+  return summaries.filter(p => (!q || `${p.problem_id} ${p.title} ${p.concepts} ${p.learning_source} ${p.platform}`.toLocaleLowerCase().includes(q)) && (!concept || p.concepts.split('|').includes(concept)) && (!due || (p.next && p.next <= today)));
 }
 export function todaySeoul() { return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }

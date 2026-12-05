@@ -59,7 +59,7 @@ test('problem and history pagination stay bounded',async()=>{
 
 test('real registration renders assisted phases, missing goals and answer-free link',async()=>{
   const h=await harness([readFileSync('data/problems.csv','utf8'),readFileSync('data/review_log.csv','utf8')]);
-  assert.match(flatten(h.get('metrics')),/1080秒/);
+  assert.match(flatten(h.get('metrics')),/1920秒/);
   h.get('search').value='PY-LOOP-001';h.get('search').oninput();
   h.get('problem-list').children[0].onclick();await h.settle();
   assert.equal(h.get('problem-link').attributes.href,'./problems/PY-LOOP-001.html');

@@ -39,7 +39,7 @@ function renderList() {
   $('results-count').textContent = `${list.length}問が見つかりました`;
   const buttons = list.slice(page*25,page*25+25).map(p => {
     const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed',String(selected===p.problem_id));
-    b.append(el('strong',p.problem_id),el('span',p.concepts.split('|').join(' / ')),el('span',`${p.reviews}回再試行 · 最新 ${result(p.latest)}`),el('span',`次回 ${p.next || '未指定'}`));
+    b.append(el('strong',p.title),el('small',p.problem_id),el('span',p.concepts.split('|').join(' / ')),el('span',`${p.reviews}回再試行 · 最新 ${result(p.latest)}`),el('span',`次回 ${p.next || '未指定'}`));
     b.onclick = () => select(p.problem_id); return b;
   });
   $('problem-list').replaceChildren(...(buttons.length ? buttons : [el('p',summaries.length ? '条件に一致する問題がありません。' : '学習記録はまだありません。指定した誤答・弱点だけを追加します。','muted')]));
@@ -47,7 +47,7 @@ function renderList() {
 }
 function select(id) {
   selected = id; historyPage = 0; const s = summaries.find(s => s.problem_id===id);
-  $('detail').hidden = false; $('detail-title').textContent = id;
+  $('detail').hidden = false; $('detail-title').textContent = s.title; $('detail-id').textContent = id;
   const types = {original:'独立した自作問題',official_public:'公式公開問題',restricted_concept:'公開制限あり・一般概念のみ'};
   $('source').textContent = `学習元：${s.learning_source} ／ ${s.platform} ／ ${types[s.source_type]} ／ 難易度：${{beginner:'初級',intermediate:'中級',advanced:'上級'}[s.difficulty] || '未設定'}`;
   const href = problemHref(id);
