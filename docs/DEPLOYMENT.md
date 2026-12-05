@@ -38,3 +38,11 @@ http://localhost:8000/ を開きます。file://ではCSVとWorkerが動きま�
 - 更新されない：main更新、Actions成功、画面再読込を順に確認。
 
 [GitHub公式のカスタムワークフロー](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)と[公開元の設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)を2026-12-03に確認。
+
+## Python 実習のローカル確認
+
+`npm run build` は従来のダッシュボードをルートに、実習用の許可ファイルだけを `_site/practice/` に配置します。実習の入口は `./practice/` です。個人教材、バックアップ、端末で実行する非公開テストをリポジトリに追加しないでください。公開デモには専用の DEMO- ID を使用します。
+
+実習のPythonは配布したPyodideを使い、毎回新しいWorkerで実行します。親ページが固定のランタイム資産を読み込み、allow-scriptsのみのsandboxフレームへ渡します。ビルドはブローカーのハッシュを含むCSP付きHTMLを生成します。Workerに渡す利用者データは、その回の提出コードと標準入力だけです。実習からGitHub APIへの書き込みはありません。
+
+端末への記録保持は明示的な選択が必要です。同一オリジンの他のページとlocalStorageを共有するため、共有端末ではタブ内で扱い、必要な記録だけを終了前にJSONで保管してください。公開統計に反映する場合はこれまで通り本人が公開用CSVを確認し、ID・round・訂正履歴を照合します。公開済みのroundから続けるための開始値はビルド時に生成し、個人の学習日・成績には数えません。

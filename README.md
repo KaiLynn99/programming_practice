@@ -10,6 +10,8 @@ Pythonの基礎からアルゴリズム・データ処理へ学習を広げ、�
 
 ## 案内
 
+- [Python実習を開く](https://kailynn99.github.io/programming_practice/practice/)（Pages配信後に利用可能）。公開デモをブラウザーで実行・採点できます。個人教材・記録は端末内で扱い、公開ダッシュボードの集計には追加しません。
+
 - [データ入力・管理](data/README.md)
 - [設計要件](REQUIREMENTS.md)・[AI作業ルール](AGENTS.md)
 - [ダッシュボードのソース](docs/index.html)・[Pages設定](docs/DEPLOYMENT.md)・[検証報告](docs/VERIFICATION.md)

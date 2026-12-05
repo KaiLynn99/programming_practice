@@ -1,0 +1,17 @@
+[
+  {
+    "input": "WWBW\n",
+    "expected": "BBWB\n",
+    "label": "教材例"
+  },
+  {
+    "input": "B\n",
+    "expected": "W\n",
+    "label": "確認 1"
+  },
+  {
+    "input": "WBWB\n",
+    "expected": "BWBW\n",
+    "label": "確認 2"
+  }
+]

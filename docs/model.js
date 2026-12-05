@@ -29,6 +29,8 @@ export function parseCSV(text, fields) {
 }
 const assert = (ok, message) => { if (!ok) throw Error(message); };
 const id = v => /^[A-Z0-9][A-Z0-9_-]{0,79}$/.test(v);
+// 個人実習の既存記録は RUN- と標準UUID(v4)の組み合わせ。問題IDの規則は維持する。
+const recordId = v => id(v) || /^RUN-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(v);
 const integer = (v, min) => /^\d+$/.test(v) && Number.isSafeInteger(+v) && +v >= min;
 export const validDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
 const urlOK = v => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username && !u.password; } catch { return false; } };
@@ -55,7 +57,7 @@ export function buildModel(problemText, reviewText) {
   }
   for (const r of events) {
     const tag = `記録 ${r.record_id}`;
-    assert(id(r.record_id) && !eventMap.has(r.record_id), `${tag}: ID不正・重複`);
+    assert(recordId(r.record_id) && !eventMap.has(r.record_id), `${tag}: ID不正・重複`);
     assert(problems.has(r.problem_id), `${tag}: 未登録の問題ID`);
     assert(integer(r.round, 0), `${tag}: 回数は0以上の整数`);
     assert(r.target_seconds === '' || integer(r.target_seconds, 1), `${tag}: 目標時間不正`);
