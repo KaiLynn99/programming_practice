@@ -15,6 +15,7 @@ Pythonの基礎からアルゴリズム・データ処理へ学習を広げ、�
 - [データ入力・管理](data/README.md)
 - [設計要件](REQUIREMENTS.md)・[AI作業ルール](AGENTS.md)
 - [ダッシュボードのソース](docs/index.html)・[Pages設定](docs/DEPLOYMENT.md)・[検証報告](docs/VERIFICATION.md)
+- 個人用復習システムの開発記録（[2026-12-15](docs/2026-12-15-development-log.md)・[2026-12-20](docs/2026-12-20-development-log.md)）
 - [Python](01_python/README.md)・[アルゴリズム](02_algorithm/README.md)・[データ構造](03_data_structure/README.md)
 - [その他の言語](04_other_languages/README.md)・[学習の振り返り](05_learning_log/README.md)
 
